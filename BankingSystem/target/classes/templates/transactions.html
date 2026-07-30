@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Transaction History</title>
+</head>
+<body>
+
+<h1>Transaction History</h1>
+<a href="/">Home</a>
+<a href="/admin/customers">Customers</a>
+<a href="/logout">Logout</a>
+
+<table border="1">
+    <thead>
+    <tr>
+       <th>ID</th>
+        <th>Card Number</th>
+        <th>Type</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Transaction time</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="transaction : ${transactions}">
+        <td th:text="${transaction.id}"></td>
+        <td th:text="${transaction.cardNumber}"></td>
+        <td th:text="${transaction.type}"></td>
+        <td th:text="${transaction.amount}"></td>
+        <td th:text="${transaction.status}"></td>
+        <td th:text="${transaction.transactionTime}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<br>
+
+<a th:href="@{/customer}">Back to Customer Dashboard</a>
+
+</body>
+</html>

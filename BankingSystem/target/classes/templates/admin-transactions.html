@@ -1,0 +1,43 @@
+
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>All Transactions</title>
+</head>
+<body>
+
+<h1>Admin - All Transactions</h1>
+
+<table border="1" cellpadding="8">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Card Number</th>
+        <th>Type</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Transaction Time</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="transaction : ${transactions}">
+        <td th:text="${transaction.id}"></td>
+        <td th:text="${transaction.cardNumber}"></td>
+        <td th:text="${transaction.type}"></td>
+        <td th:text="${transaction.amount}"></td>
+        <td th:text="${transaction.status}"></td>
+        <td th:text="${transaction.transactionTime}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<br>
+
+<a th:href="@{/admin}">Back to Admin Dashboard</a>
+
+</body>
+</html>

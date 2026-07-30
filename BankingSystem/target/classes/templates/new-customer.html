@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add New Customer</title>
+</head>
+<body>
+
+<h2>Add New Customer</h2>
+
+<form th:action="@{/admin/customers/save}" method="post" th:object="${customer}">
+
+    <label>Username:</label><br>
+    <input type="text" th:field="*{username}" required><br><br>
+
+    <label>Password:</label><br>
+    <input type="password" th:field="*{password}"  required><br><br>
+
+    <label>Role:</label><br>
+    <select th:field="*{role}" >
+        <option value="ROLE_CUSTOMER">Customer</option>
+        <option value="ROLE_ADMIN">Admin</option>
+    </select><br><br>
+
+    <button type="submit">Save</button>
+</form>
+
+<br>
+<a href="/admin/customers">Back to Customers</a>
+
+</body>
+</html>

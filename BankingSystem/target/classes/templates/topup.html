@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Top-up</title>
+</head>
+<body>
+
+<h1>Top-up Amount</h1>
+
+<form action="/customer/topup" method="post">
+
+    <label>Card Number:</label><br>
+    <input type="text" name="cardNumber"><br><br>
+
+    <label>PIN:</label><br>
+    <input type="password" name="pin"><br><br>
+
+    <label>Amount:</label><br>
+    <input type="number" name="amount"><br><br>
+
+    <button type="submit">Top-up</button>
+
+</form>
+
+<br>
+
+<a th:href="@{/customer}">Back to Customer Dashboard</a>
+
+</body>
+</html>
